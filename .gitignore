@@ -8,3 +8,11 @@
 /build
 /captures
 .externalNativeBuild
+
+# Secrets: never commit these
+local.properties
+google-services.json
+serviceAccountKey.json
+.env
+*.jks
+*.keystore

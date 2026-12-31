@@ -1,5 +1,12 @@
 apply plugin: 'com.android.application'
 
+// Secrets stay in local.properties, which git ignores. See README.md.
+def secrets = new Properties()
+def secretsFile = rootProject.file('local.properties')
+if (secretsFile.exists()) {
+    secretsFile.withInputStream { secrets.load(it) }
+}
+
 android {
     compileSdkVersion 27
     defaultConfig {
@@ -9,6 +16,9 @@ android {
         targetSdkVersion 27
         versionCode 1
         versionName "1.0"
+        buildConfigField 'String', 'MAIL_USER', "\"${secrets.getProperty('mail.user', '')}\""
+        buildConfigField 'String', 'MAIL_PASSWORD', "\"${secrets.getProperty('mail.password', '')}\""
+        resValue 'string', 'google_maps_key', secrets.getProperty('maps.key', '')
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
